@@ -1,17 +1,28 @@
-# photo_of_the_day_kuksova
+# Лабораторная работа №8. Асинхронность в Dart и Flutter
 
-A new Flutter project.
+**ФИО:** Куксова Софья  
+**Группа:** ИСП-243  
+**Дата:** 30.11.2026
 
-## Getting Started
+## Описание проекта
 
-This project is a starting point for a Flutter application.
+Приложение «Фото дня» — загружает случайные фотографии собак или пейзажей по нажатию кнопки через сеть с использованием `async/await`.
 
-A few resources to get you started if this is your first Flutter project:
+## Стек и версии
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter 3.x
+- Dart 3.x
+- Платформа: Web (Edge)
+- Пакет: `http: ^1.0.0`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Скриншот
+
+![Фото дня](img/step2_Kuksova.png)
+
+## Что изучили
+
+- `Future` — обещание результата в будущем
+- `async` и `await` — асинхронное выполнение без блокировки UI
+- `try/catch` — обработка ошибок сети
+- `http.get` и `jsonDecode` — запросы и парсинг JSON
+- `setState` для переключения состояний (загрузка / результат / ошибка)

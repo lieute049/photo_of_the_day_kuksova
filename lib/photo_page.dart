@@ -1,6 +1,4 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
 enum PhotoType { dog, landscapes }
 
@@ -17,6 +15,19 @@ class _PhotoPageState extends State<PhotoPage> {
   String? _errorMessage;
   PhotoType _animalType = PhotoType.dog;
 
+  // Твои локальные картинки (1-3 собаки, 4-6 пейзажи)
+  final List<String> _dogs = [
+    'assets/images/photo1.jpg',
+    'assets/images/photo2.jpg',
+    'assets/images/photo3.jpg',
+  ];
+
+  final List<String> _landscapes = [
+    'assets/images/photo4.jpg',
+    'assets/images/photo5.jpg',
+    'assets/images/photo6.jpg',
+  ];
+
   Future<void> _fetchPhoto() async {
     setState(() {
       _isLoading = true;
@@ -25,20 +36,20 @@ class _PhotoPageState extends State<PhotoPage> {
     });
 
     try {
-      String url;
-      http.Response response;
+      // Имитируем задержку сети (чтобы была видна крутилка)
+      await Future.delayed(const Duration(seconds: 1));
 
+      // Выбираем случайную картинку из нужного списка
+      final randomIndex = DateTime.now().millisecondsSinceEpoch;
+      
       if (_animalType == PhotoType.dog) {
-        url = 'https://dog.ceo/api/breeds/image/random';
-        response = await http.get(Uri.parse(url));
-        Map<String, dynamic> data = jsonDecode(response.body);
-        _imageUrl = data['message'];
+        _imageUrl = _dogs[randomIndex % _dogs.length];
       } else {
-        final random = DateTime.now().millisecondsSinceEpoch;
-        _imageUrl = 'https://picsum.photos/seed/$random/800/800';
+        _imageUrl = _landscapes[randomIndex % _landscapes.length];
       }
+      
     } catch (e) {
-      _errorMessage = 'Не удалось загрузить фото.\nПроверьте подключение к интернету.';
+      _errorMessage = 'Ошибка загрузки фото';
     }
 
     setState(() {
@@ -72,7 +83,7 @@ class _PhotoPageState extends State<PhotoPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ChoiceChip(
-          label: const Text('🐶 Собаки'),
+          label: const Text('Собаки'),
           selected: _animalType == PhotoType.dog,
           onSelected: (selected) {
             if (selected) {
@@ -86,7 +97,7 @@ class _PhotoPageState extends State<PhotoPage> {
         ),
         const SizedBox(width: 12),
         ChoiceChip(
-          label: const Text('🏞 Пейзаж'),
+          label: const Text('Пейзаж'),
           selected: _animalType == PhotoType.landscapes,
           onSelected: (selected) {
             if (selected) {
@@ -130,7 +141,7 @@ class _PhotoPageState extends State<PhotoPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.network(
+            child: Image.asset(
               _imageUrl!,
               fit: BoxFit.cover,
               width: double.infinity,
@@ -152,7 +163,7 @@ class _PhotoPageState extends State<PhotoPage> {
   }
 
   Widget _buildButton() {
-    String label = _animalType == PhotoType.dog ? '🐶 Новая собака' : '🏞 Новый пейзаж';
+    String label = _animalType == PhotoType.dog ? 'Новая собака' : 'Новый пейзаж';
 
     return ElevatedButton(
       onPressed: _isLoading ? null : _fetchPhoto,
